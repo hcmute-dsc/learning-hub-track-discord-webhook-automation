@@ -84,18 +84,14 @@ Màn hình ghi rõ app **không thể** đọc tin nhắn hay gửi tin thay ng�
 
 Đặt hai biến môi trường như chương 4 (hoặc để trong `.env` theo chương 5).
 
-Git Bash, macOS, Linux:
-
-```bash
-export DISCORD_CLIENT_ID="dán Client ID"
-export DISCORD_CLIENT_SECRET="dán Client Secret"
-```
-
-PowerShell:
-
-```powershell
+```powershell os=windows
 $env:DISCORD_CLIENT_ID = "dán Client ID"
 $env:DISCORD_CLIENT_SECRET = "dán Client Secret"
+```
+
+```bash os=macos,linux
+export DISCORD_CLIENT_ID="dán Client ID"
+export DISCORD_CLIENT_SECRET="dán Client Secret"
 ```
 
 Tạo file `login.py`. Script chỉ dùng thư viện có sẵn của Python:

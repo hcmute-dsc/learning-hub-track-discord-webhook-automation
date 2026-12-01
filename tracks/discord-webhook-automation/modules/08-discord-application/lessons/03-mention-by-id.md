@@ -90,7 +90,11 @@ Gửi JSON này bằng hàm `send` của chương 7 là xong. Danh sách `users`
 1. Khi gửi, thêm `?wait=true` vào cuối webhook URL. Discord trả `200` kèm toàn bộ tin nhắn, trong đó có `id`, thay vì `204` không có nội dung. Lưu `id` này lại.
 2. Khi cần sửa, gửi `PATCH` tới `<webhook URL>/messages/<id tin nhắn>` với nội dung mới:
 
-```bash
+```powershell os=windows
+curl.exe -X PATCH "$($env:WEBHOOK_URL)/messages/$MESSAGE_ID" -H "Content-Type: application/json" -d "@message.json"
+```
+
+```bash os=macos,linux
 curl -X PATCH "$WEBHOOK_URL/messages/$MESSAGE_ID" \
   -H "Content-Type: application/json" \
   -d @message.json

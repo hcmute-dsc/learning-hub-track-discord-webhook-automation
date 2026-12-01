@@ -16,14 +16,12 @@ authors: [github:TienNHM]
 
 Để URL không nằm trong lịch sử lệnh hay ảnh chụp màn hình, lưu nó vào biến `WEBHOOK_URL` trong terminal đang mở:
 
-```bash
-# macOS, Linux, Git Bash
-export WEBHOOK_URL='https://discord.com/api/webhooks/<id>/<token>'
+```powershell os=windows
+$env:WEBHOOK_URL = 'https://discord.com/api/webhooks/<id>/<token>'
 ```
 
-```powershell
-# Windows PowerShell
-$env:WEBHOOK_URL = 'https://discord.com/api/webhooks/<id>/<token>'
+```bash os=macos,linux
+export WEBHOOK_URL='https://discord.com/api/webhooks/<id>/<token>'
 ```
 
 Thay cả chuỗi bằng URL bạn đã copy. Biến này mất khi đóng terminal; mở terminal mới thì đặt lại.
@@ -42,14 +40,12 @@ Tạo file `message.json`:
 
 ## 3. Gửi
 
-```bash
-# macOS, Linux, Git Bash
-curl -i -H "Content-Type: application/json" -d @message.json "$WEBHOOK_URL"
+```powershell os=windows
+curl.exe -i -H "Content-Type: application/json" -d "@message.json" $env:WEBHOOK_URL
 ```
 
-```powershell
-# Windows PowerShell
-curl.exe -i -H "Content-Type: application/json" -d "@message.json" $env:WEBHOOK_URL
+```bash os=macos,linux
+curl -i -H "Content-Type: application/json" -d @message.json "$WEBHOOK_URL"
 ```
 
 - `-H "Content-Type: application/json"`: báo cho Discord body là JSON.
@@ -62,12 +58,12 @@ Thành công thì dòng đầu là `HTTP/1.1 204 No Content` (hoặc `HTTP/2 204
 
 Thêm `?wait=true` vào cuối URL thì Discord trả `200 OK` kèm JSON của tin nhắn, trong đó có `id`:
 
-```bash
-curl -s -H "Content-Type: application/json" -d @message.json "$WEBHOOK_URL?wait=true"
+```powershell os=windows
+curl.exe -s -H "Content-Type: application/json" -d "@message.json" "$($env:WEBHOOK_URL)?wait=true"
 ```
 
-```powershell
-curl.exe -s -H "Content-Type: application/json" -d "@message.json" "$($env:WEBHOOK_URL)?wait=true"
+```bash os=macos,linux
+curl -s -H "Content-Type: application/json" -d @message.json "$WEBHOOK_URL?wait=true"
 ```
 
 `id` của tin nhắn dùng khi muốn sửa hoặc xóa đúng tin đó sau này.
