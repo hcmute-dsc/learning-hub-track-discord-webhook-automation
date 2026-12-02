@@ -30,4 +30,4 @@ Một webhook có thể dùng cho nhiều "nhân vật": cùng URL, mỗi script
 
 ## Thử
 
-Sửa `message.json` như ví dụ trên và gửi lại bằng lệnh `curl` của chương 2.
+Sửa `message.json` như ví dụ trên và gửi lại bằng lệnh `curl` của [chương 2](../../02-first-webhook/lessons/02-send-with-curl.md#3-gửi).

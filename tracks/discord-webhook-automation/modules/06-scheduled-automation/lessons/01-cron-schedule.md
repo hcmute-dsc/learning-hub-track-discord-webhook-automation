@@ -13,7 +13,7 @@ terms: [cron, schedule, UTC]
 
 # Chạy workflow theo lịch với cron
 
-Chương 5 có workflow chạy bằng tay (`workflow_dispatch`). Thêm `schedule` thì GitHub tự chạy nó theo giờ hẹn, kể cả khi máy bạn tắt.
+[Chương 5](../../05-keeping-secrets/lessons/02-github-secrets.md#2-dùng-trong-workflow) có workflow chạy bằng tay (`workflow_dispatch`). Thêm `schedule` thì GitHub tự chạy nó theo giờ hẹn, kể cả khi máy bạn tắt.
 
 ## Biểu thức cron
 
@@ -54,7 +54,7 @@ Ví dụ cuối: trừ 7 tiếng làm lùi sang ngày hôm trước, nên thứ 
 
 ## Workflow nhắc lịch
 
-Tạo `.github/workflows/reminder.yml` trong repo đã có secret `DISCORD_WEBHOOK_URL` (chương 5):
+Tạo `.github/workflows/reminder.yml` trong repo đã có secret `DISCORD_WEBHOOK_URL` ([chương 5](../../05-keeping-secrets/lessons/02-github-secrets.md#1-tạo-secret)):
 
 ```yaml
 name: Weekly reminder

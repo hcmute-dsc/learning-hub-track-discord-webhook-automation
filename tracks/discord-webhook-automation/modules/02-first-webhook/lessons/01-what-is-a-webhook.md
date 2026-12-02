@@ -30,7 +30,7 @@ Track này chỉ dùng webhook: đủ cho mọi việc "báo cho mọi người 
 
 ## Tạo webhook
 
-Làm trong **server riêng** của bạn (xem tab **Cài đặt**), không làm trong server CLB.
+Làm trong **server riêng** của bạn (xem [mục 1 của tab **Chuẩn bị máy**](../../../docs/setup.md#1-tài-khoản-và-server-discord-riêng)), không làm trong server CLB.
 
 1. Mở server, bấm tên server ở góc trên trái → **Server Settings**.
 2. Chọn **Integrations** → **Webhooks** → **New Webhook**.
@@ -52,7 +52,7 @@ Ai có URL đầy đủ đều làm được những việc sau, không cần t�
 - gửi tin vào kênh của bạn, kể cả tin rác hoặc lừa đảo;
 - đổi tên, đổi ảnh hoặc xóa chính webhook đó.
 
-Vì vậy: không dán URL vào chat, không chụp màn hình có URL, không commit lên GitHub. Chương 5 nói kỹ cách giữ và cách thu hồi khi lỡ lộ.
+Vì vậy: không dán URL vào chat, không chụp màn hình có URL, không commit lên GitHub. [Chương 5](../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md) nói kỹ cách giữ và cách thu hồi khi lỡ lộ.
 
 ## Tóm tắt
 

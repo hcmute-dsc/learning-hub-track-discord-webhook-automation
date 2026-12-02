@@ -38,7 +38,7 @@ Các status code bạn sẽ gặp trong track này:
 | `204 No Content` | Thành công, body rỗng | Gửi tin bình thường |
 | `400 Bad Request` | Request sai | JSON sai cú pháp, tin nhắn rỗng, quá dài |
 | `401` / `404` | Không có quyền / không tìm thấy | Webhook URL sai hoặc webhook đã bị xóa |
-| `429 Too Many Requests` | Gửi quá nhanh | Vượt rate limit (chương 7) |
+| `429 Too Many Requests` | Gửi quá nhanh | Vượt rate limit ([chương 7](../../07-rate-limits/lessons/01-rate-limits.md)) |
 | `5xx` | Lỗi phía server | Discord gặp sự cố, thử lại sau |
 
 Quy tắc nhớ nhanh: **2xx** là thành công, **4xx** là lỗi do bạn gửi, **5xx** là lỗi phía server.

@@ -13,7 +13,7 @@ terms: [retry, attempt, backoff, exit code]
 
 # Thử lại có giới hạn
 
-Nâng cấp script của chương 4: thay vì gửi một lần, hàm `send` thử tối đa 3 lần theo quy tắc của bài trước.
+Nâng cấp script của [chương 4](../../04-send-from-code/lessons/01-python.md): thay vì gửi một lần, hàm `send` thử tối đa 3 lần theo quy tắc của [bài trước](01-rate-limits.md#gửi-lại-liên-tục-là-tự-làm-khó-mình).
 
 | Gặp | Làm gì |
 | --- | --- |
@@ -150,7 +150,7 @@ Chạy với một webhook đang bị rate limit sẽ in ra kiểu:
 
 Mỗi dòng có **số lần thử**, **chuyện gì xảy ra** và **sẽ làm gì tiếp**. Khi workflow lỗi lúc 3 giờ sáng, log như vậy giúp bạn hiểu ngay mà không phải chạy lại.
 
-Mã thoát (`exit 1` khi thất bại) cũng quan trọng: GitHub Actions dựa vào nó để đánh dấu bước bị đỏ, và job `if: failure()` ở chương 6 mới chạy.
+Mã thoát (`exit 1` khi thất bại) cũng quan trọng: GitHub Actions dựa vào nó để đánh dấu bước bị đỏ, và job `if: failure()` ở [chương 6](../../06-scheduled-automation/lessons/02-notify-on-failure.md#job-chỉ-chạy-khi-có-lỗi) mới chạy.
 
 ## Gửi nhiều tin liền nhau
 

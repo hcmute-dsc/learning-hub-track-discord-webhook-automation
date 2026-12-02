@@ -13,7 +13,7 @@ terms: [urllib, User-Agent, timeout, .env]
 
 # Gửi bằng Python
 
-Chọn **một** trong hai bài của chương này: Python hoặc Node.js. Cả hai làm cùng một việc.
+Chọn **một** trong hai bài của chương này: Python hoặc [Node.js](02-nodejs.md). Cả hai làm cùng một việc.
 
 ## Script
 
@@ -64,7 +64,7 @@ Những điểm đáng chú ý:
 
 ## Chạy
 
-Đặt `WEBHOOK_URL` như chương 2 (trong cùng terminal), rồi:
+Đặt `WEBHOOK_URL` như [chương 2](../../02-first-webhook/lessons/02-send-with-curl.md#1-lưu-url-vào-biến-môi-trường) (trong cùng terminal), rồi:
 
 ```powershell os=windows
 python send.py "Tin nhắn từ Python"
@@ -83,9 +83,9 @@ Kết quả: `Đã gửi, status 204`. Bỏ trống phần chữ thì script g�
 
 ## Gửi embed
 
-Thay `payload` bằng một `dict` có `embeds` như chương 3. Python dùng `True`/`False`/`None`; `json.dumps` tự đổi thành `true`/`false`/`null`.
+Thay `payload` bằng một `dict` có `embeds` như [chương 3](../../03-rich-messages/lessons/02-embeds.md). Python dùng `True`/`False`/`None`; `json.dumps` tự đổi thành `true`/`false`/`null`.
 
-Trường `timestamp` của embed cần thời điểm theo chuẩn ISO 8601 (chương 3). Lấy giờ hiện tại theo UTC rồi đổi sang chuỗi ISO:
+Trường `timestamp` của embed cần thời điểm theo chuẩn ISO 8601 ([chương 3](../../03-rich-messages/lessons/02-embeds.md)). Lấy giờ hiện tại theo UTC rồi đổi sang chuỗi ISO:
 
 ```python
 from datetime import datetime, timezone
@@ -132,6 +132,6 @@ load_env()
 - `split("=", 1)` chỉ cắt ở dấu `=` đầu tiên, vì giá trị có thể chứa `=`.
 - `setdefault` không ghi đè biến đã đặt sẵn trong terminal.
 
-**Trước khi `git add`**, tạo file `.gitignore` có dòng `.env`, rồi chạy `git status`: `.env` không được xuất hiện trong danh sách. Chương 5 nói kỹ hơn. Muốn dùng thư viện thì [python-dotenv](https://pypi.org/project/python-dotenv/) làm đúng việc này (`pip install python-dotenv`).
+**Trước khi `git add`**, tạo file `.gitignore` có dòng `.env`, rồi chạy `git status`: `.env` không được xuất hiện trong danh sách. [Chương 5](../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#giữ-secret-ngoài-git) nói kỹ hơn. Muốn dùng thư viện thì [python-dotenv](https://pypi.org/project/python-dotenv/) làm đúng việc này (`pip install python-dotenv`).
 
 Thư viện [requests](https://requests.readthedocs.io/) viết gọn hơn (`requests.post(url, json=payload)`), nhưng cần `pip install requests`. Bài này dùng `urllib` để chạy được ngay.

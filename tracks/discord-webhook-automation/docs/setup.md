@@ -8,7 +8,7 @@ Mọi bài trong track gửi tin vào **server Discord của riêng bạn**, kh�
 2. Ở cột bên trái, bấm dấu **+** (Add a Server) → **Create My Own** → **For me and my friends**.
 3. Đặt tên, ví dụ `webhook-lab`. Server mới có sẵn kênh `#general`, dùng kênh đó để thử.
 
-Bạn là chủ server nên có quyền **Manage Webhooks**, cần cho chương 2.
+Bạn là chủ server nên có quyền **Manage Webhooks**, cần cho [chương 2](../modules/02-first-webhook/lessons/01-what-is-a-webhook.md#tạo-webhook).
 
 ## 2. curl
 
@@ -23,7 +23,7 @@ Bạn là chủ server nên có quyền **Manage Webhooks**, cần cho chương 
 
 ## 4. Git và tài khoản GitHub
 
-Cần để nộp bài từ chương 4 (bài nộp là một repo GitHub) và cho GitHub Secrets, GitHub Actions ở chương 5–6.
+Cần để nộp bài từ [chương 4](../modules/04-send-from-code/lessons/01-python.md) (bài nộp là một repo GitHub) và cho GitHub Secrets, GitHub Actions ở [chương 5](../modules/05-keeping-secrets/lessons/02-github-secrets.md) và [chương 6](../modules/06-scheduled-automation/lessons/01-cron-schedule.md).
 
 **Tài khoản GitHub:** [đăng ký](https://github.com/signup) nếu chưa có.
 
@@ -69,10 +69,9 @@ Kết quả đúng: `curl` in ra `curl 7.x` hoặc `curl 8.x`, và ít nhất m�
 | PowerShell báo lỗi lạ khi chạy `curl -H ...` | Dùng `curl.exe` thay cho `curl` |
 | Windows: `python` mở Microsoft Store hoặc báo không tìm thấy | Cài lại Python và tick **Add python.exe to PATH**, rồi mở terminal mới |
 | macOS/Linux: `python: command not found` | Dùng `python3`. Ubuntu chưa có thì `sudo apt install python3` |
-| `Author identity unknown` khi commit | Chạy hai lệnh `git config` ở mục 4 |
-| Không thấy mục **Integrations** trong Server Settings | Bạn không có quyền quản lý server đó. Tạo server riêng theo bước 1 |
-
-| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo mục 7 bên dưới, công khai hay **nhắn riêng** đều được |
+| `Author identity unknown` khi commit | Chạy hai lệnh `git config` ở [mục 4](#4-git-và-tài-khoản-github) |
+| Không thấy mục **Integrations** trong Server Settings | Bạn không có quyền quản lý server đó. Tạo server riêng theo [bước 1](#1-tài-khoản-và-server-discord-riêng) |
+| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo [mục 7](#7-hỏi-ở-đâu) bên dưới, công khai hay **nhắn riêng** đều được |
 
 ## 7. Hỏi ở đâu
 
@@ -84,4 +83,4 @@ Kết quả đúng: `curl` in ra `curl 7.x` hoặc `curl 8.x`, và ít nhất m�
 
 Mọi người trong CLB theo [Quy tắc ứng xử](https://github.com/hcmute-dsc/.github/blob/master/CODE_OF_CONDUCT.md): không ai được chê câu hỏi của bạn, và câu hỏi riêng được giữ kín. Bị đối xử không đúng thì nhắn riêng Ban chủ nhiệm trên Discord.
 
-Khi hỏi, gửi kèm: bạn đang ở bài nào, lệnh đã chạy, và ảnh chụp lỗi. Track này có webhook URL, Client Secret và token: **che phần đó** trước khi gửi ảnh hay dán log. Lỡ dán rồi thì xóa webhook hoặc đặt lại secret ngay (chương 5 chỉ cách), không sao cả.
+Khi hỏi, gửi kèm: bạn đang ở bài nào, lệnh đã chạy, và ảnh chụp lỗi. Track này có webhook URL, Client Secret và token: **che phần đó** trước khi gửi ảnh hay dán log. Lỡ dán rồi thì xóa webhook hoặc đặt lại secret ngay ([chương 5](../modules/05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#khi-lỡ-lộ) chỉ cách), không sao cả.

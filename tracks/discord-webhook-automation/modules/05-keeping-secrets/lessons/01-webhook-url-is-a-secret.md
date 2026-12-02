@@ -12,7 +12,7 @@ terms: [secret, .gitignore, .env.example, commit, staged]
 
 # Webhook URL là secret
 
-**Secret** là bất cứ thứ gì cho phép người khác hành động thay bạn: mật khẩu, token, API key, và **webhook URL**. Như đã nói ở chương 2, ai có webhook URL đều gửi tin được vào kênh của bạn, và đổi hoặc xóa được webhook.
+**Secret** là bất cứ thứ gì cho phép người khác hành động thay bạn: mật khẩu, token, API key, và **webhook URL**. Như đã nói ở [chương 2](../../02-first-webhook/lessons/01-what-is-a-webhook.md#webhook-url-là-bí-mật), ai có webhook URL đều gửi tin được vào kênh của bạn, và đổi hoặc xóa được webhook.
 
 ## Giữ secret ngoài Git
 

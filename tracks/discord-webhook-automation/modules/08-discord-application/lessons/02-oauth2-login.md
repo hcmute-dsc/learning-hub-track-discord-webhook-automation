@@ -42,7 +42,7 @@ Hai điểm then chốt:
 
 ## Bước 1. Khai báo redirect
 
-Vào application đã tạo ở bài trước, mở tab **OAuth2**:
+Vào application đã tạo ở [bài trước](01-what-is-an-application.md#tạo-application), mở tab **OAuth2**:
 
 ![Tab OAuth2 trên Developer Portal: thông tin máy khách và mục Chuyển hướng](../../../assets/discord-application/developer-portal-oauth2.webp)
 
@@ -83,7 +83,7 @@ Màn hình ghi rõ app **không thể** đọc tin nhắn hay gửi tin thay ng�
 
 ## Script
 
-Đặt hai biến môi trường như chương 4 (hoặc để trong `.env` theo chương 5).
+Đặt hai biến môi trường như [chương 4](../../04-send-from-code/lessons/01-python.md#chạy) (hoặc để trong `.env` theo [chương 5](../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#giữ-secret-ngoài-git)).
 
 ```powershell os=windows
 $env:DISCORD_CLIENT_ID = "dán Client ID"
@@ -229,7 +229,7 @@ Mở `http://localhost:8000` trong trình duyệt, bấm **Phê duyệt** (Autho
 - **`exchange_code`** gửi `code` kèm Client ID và Client Secret theo kiểu `Basic` auth, body ở dạng form (`application/x-www-form-urlencoded`), không phải JSON. `redirect_uri` ở đây phải giống hệt lúc chuyển hướng.
 - **`get_me`** gọi `GET /users/@me` với header `Authorization: Bearer <token>`. Kết quả có `id` (số dạng chuỗi, không bao giờ đổi), `username` và `global_name` (tên hiển thị, có thể trống).
 - **`html.escape`**: tên Discord do người dùng tự đặt. Không escape thì một cái tên như `<script>...` sẽ chạy được trong trang của bạn.
-- **`User-Agent`**: giống chương 4, Discord có thể chặn tên mặc định của `urllib`.
+- **`User-Agent`**: giống [chương 4](../../04-send-from-code/lessons/01-python.md#script), Discord có thể chặn tên mặc định của `urllib`.
 
 ## Lỗi thường gặp
 

@@ -17,7 +17,7 @@ terms: [JSON, object, array, string, boolean, "null"]
 
 ## Hai cấu trúc
 
-Ví dụ dưới đây chỉ để xem cú pháp; chương 2 mới gửi tin nhắn thật.
+Ví dụ dưới đây chỉ để xem cú pháp; [chương 2](../../02-first-webhook/lessons/02-send-with-curl.md) mới gửi tin nhắn thật.
 
 - **Object**: cặp `"khóa": giá trị`, đặt trong `{ }`, cách nhau bằng dấu phẩy.
 - **Array**: danh sách giá trị, đặt trong `[ ]`.
@@ -56,7 +56,7 @@ JSON không có comment. Muốn ghi chú thì ghi ở chỗ khác.
 
 ## Kiểm tra một file JSON
 
-Lưu ví dụ ở trên vào `message.json`, rồi chạy một trong hai lệnh:
+Lưu [ví dụ ở trên](#hai-cấu-trúc) vào `message.json`, rồi chạy một trong hai lệnh:
 
 ```powershell os=windows
 python -m json.tool message.json
