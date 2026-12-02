@@ -46,11 +46,15 @@ Quy tắc nhớ nhanh: **2xx** là thành công, **4xx** là lỗi do bạn gử
 
 `curl` là công cụ gửi HTTP request từ terminal. Thử gọi một địa chỉ công khai của Discord, không cần đăng nhập:
 
-```bash
+```powershell os=windows
+curl.exe -i https://discord.com/api/v10/gateway
+```
+
+```bash os=macos,linux
 curl -i https://discord.com/api/v10/gateway
 ```
 
-Trên Windows PowerShell, gõ `curl.exe` thay cho `curl`.
+`curl` trong PowerShell là một lệnh khác, nên Windows dùng `curl.exe`.
 
 Tùy chọn `-i` in cả status và header. Kết quả có dạng (rút gọn):
 

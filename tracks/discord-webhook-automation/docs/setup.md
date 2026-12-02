@@ -27,14 +27,21 @@ Cần cho bài nộp ở chương 4 và GitHub Secrets ở chương 5. Chưa có
 
 ## 5. Tự kiểm tra
 
-```bash
+```powershell os=windows
+curl.exe --version
+python --version
+node --version
+git --version
+```
+
+```bash os=macos,linux
 curl --version
 python --version
 node --version
 git --version
 ```
 
-Trên Windows PowerShell, thay dòng đầu bằng `curl.exe --version`. Kết quả đúng: `curl` in ra `curl 7.x` hoặc `curl 8.x`, và ít nhất một trong `Python 3.10+` hoặc `v22.x` trở lên. Máy chỉ cài một trong hai (Python hoặc Node.js) thì lệnh kia báo không tìm thấy, vẫn được.
+Kết quả đúng: `curl` in ra `curl 7.x` hoặc `curl 8.x`, và ít nhất một trong `Python 3.10+` hoặc `v22.x` trở lên. Máy chỉ cài một trong hai (Python hoặc Node.js) thì lệnh kia báo không tìm thấy, vẫn được.
 
 ## 6. Khi bị lỗi
 
