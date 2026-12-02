@@ -7,6 +7,7 @@ objectives:
   - "Đổi tên và ảnh người gửi cho từng tin nhắn bằng username và avatar_url"
   - "Biết giới hạn của content và username"
 authors: [github:TienNHM]
+terms: [username, avatar, Markdown]
 ---
 
 # Tên và ảnh của người gửi

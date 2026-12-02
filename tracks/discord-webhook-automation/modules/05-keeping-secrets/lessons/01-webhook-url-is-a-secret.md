@@ -7,6 +7,7 @@ objectives:
   - "Giữ secret ngoài Git bằng .env và .gitignore, và tự kiểm tra trước khi commit"
   - "Thu hồi đúng cách khi webhook URL bị lộ"
 authors: [github:TienNHM]
+terms: [secret, .gitignore, .env.example, commit, staged]
 ---
 
 # Webhook URL là secret

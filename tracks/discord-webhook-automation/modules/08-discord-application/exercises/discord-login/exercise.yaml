@@ -4,7 +4,7 @@ title: "Đăng nhập bằng Discord"
 type: project
 difficulty: medium
 lesson: oauth2-login
-estimatedMinutes: 90
+estimatedMinutes: 120
 requiresReview: true
 prerequisites:
   - discord-webhook-automation/keeping-secrets/secret-hygiene

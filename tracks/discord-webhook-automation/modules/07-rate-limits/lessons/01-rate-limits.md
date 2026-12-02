@@ -8,6 +8,7 @@ objectives:
   - "Biết các header X-RateLimit-* cho biết còn gửi được bao nhiêu"
   - "Biết vì sao gửi lại liên tục khi bị lỗi làm tình hình tệ hơn"
 authors: [github:TienNHM]
+terms: [rate limit, Too Many Requests, retry_after, X-RateLimit-Remaining, IP]
 ---
 
 # Rate limit: khi Discord bảo bạn chậm lại
@@ -54,6 +55,6 @@ Quy tắc:
 - **429**: chờ đúng `retry_after` rồi mới gửi lại.
 - **5xx** hoặc mất mạng: chờ một chút, mỗi lần chờ lâu hơn, rồi gửi lại.
 - **400, 401, 403, 404**: **không** gửi lại. Gửi y hệt thì lỗi y hệt; phải sửa JSON hoặc URL.
-- Luôn có **số lần thử tối đa**, ví dụ 3, rồi bỏ cuộc và báo lỗi.
+- Luôn có **số lần thử tối đa**, ví dụ 3, rồi bỏ cuộc và báo lỗi. Không có giới hạn thì một lỗi không tự hết (URL sai, webhook đã bị xóa) làm script **chạy mãi không dừng**. Trên GitHub Actions, workflow đó treo tới khi GitHub tự hủy job (mặc định sau 6 giờ), tốn phút chạy và không báo lỗi cho ai.
 
 Bài sau viết đúng như vậy bằng code.

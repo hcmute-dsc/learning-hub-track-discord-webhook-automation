@@ -2,11 +2,23 @@ Viết một script **Python hoặc Node.js** nhận nội dung từ dòng lện
 
 ## Yêu cầu
 
-- Chạy được bằng một lệnh, ví dụ `python notify.py "Tiêu đề" "Nội dung"` hoặc `node --env-file=.env notify.mjs "Tiêu đề" "Nội dung"`.
-- Tiêu đề vào `title` của embed, nội dung vào `description`. Thêm `color`, `footer` và `timestamp` là thời điểm gửi.
-- Đọc `WEBHOOK_URL` từ biến môi trường (hoặc `.env`). Thiếu thì in thông báo và thoát với mã lỗi khác 0.
+- Chạy được bằng một lệnh (ví dụ ngay dưới danh sách này).
+- Tiêu đề vào `title` của embed, nội dung vào `description`. Thêm `color`, `footer` và `timestamp` là thời điểm gửi (cách lấy giờ hiện tại dạng ISO 8601 ở mục "Gửi embed" của bài Python hoặc Node.js).
+- Đọc `WEBHOOK_URL` từ biến môi trường hoặc file `.env` (mục "Đọc WEBHOOK_URL từ file .env" của bài Python, hoặc `--env-file` của bài Node.js). Thiếu thì in thông báo và thoát với mã lỗi khác 0.
 - Discord trả lỗi hoặc mất mạng: in status và nội dung lỗi, không in cả traceback dài.
 - Có `allowed_mentions` chặn mention.
+
+Ví dụ lệnh chạy, với Python:
+
+```powershell os=windows
+python notify.py "Tiêu đề" "Nội dung"
+```
+
+```bash os=macos,linux
+python3 notify.py "Tiêu đề" "Nội dung"
+```
+
+hoặc với Node.js: `node --env-file=.env notify.mjs "Tiêu đề" "Nội dung"`.
 
 ## Nộp bài
 

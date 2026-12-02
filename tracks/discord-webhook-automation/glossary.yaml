@@ -1,0 +1,595 @@
+# Từ vựng của track (TEACHING.md T1, CONTENT-SPECIFICATION §3.1c).
+# Site tạo từ file này: tab "Từ vựng", hộp "Từ mới trong bài" của mỗi bài (từ `terms:`
+# trong front matter của bài), và chú thích ở lần đầu từ đó xuất hiện trong bài.
+#
+#   term       bắt buộc  chữ người học gặp, giữ tiếng Anh
+#   expansion            dạng đầy đủ, khi term là viết tắt hoặc rút gọn
+#   literal              nghĩa đen của chữ, tiếng Việt
+#   meaning    bắt buộc  nó làm gì trong track này, một hai câu
+#   example              một lệnh hoặc một dòng có dùng chữ này
+#   see                  từ liên quan, phải có trong file này
+
+# ---- Chương 1: HTTP và JSON ----
+
+- term: HTTP
+  expansion: HyperText Transfer Protocol
+  literal: giao thức truyền siêu văn bản
+  meaning: Quy tắc trò chuyện giữa máy bạn và server trên web. Mỗi lần trao đổi gồm một request đi và một response về.
+  example: curl -i https://discord.com/api/v10/gateway
+  see: [request, response]
+
+- term: request
+  literal: yêu cầu
+  meaning: Thứ máy bạn gửi tới server, gồm method, URL, header và body.
+  example: POST https://discord.com/api/webhooks/<id>/<token>
+  see: [response, method, header, body]
+
+- term: response
+  literal: phản hồi
+  meaning: Thứ server trả lại sau một request, gồm status code, header và body.
+  example: HTTP/1.1 204 No Content
+  see: [request, status code]
+
+- term: method
+  literal: phương thức, cách làm
+  meaning: Chữ ở đầu request cho biết muốn làm gì, ví dụ GET để lấy dữ liệu, POST để gửi dữ liệu mới.
+  example: GET, POST, PATCH
+  see: [POST, PATCH]
+
+- term: header
+  literal: phần đầu (tiêu đề thư)
+  meaning: Các dòng thông tin kèm theo request hoặc response, dạng "Tên, giá trị", ví dụ cho biết body là JSON.
+  example: "Content-Type: application/json"
+  see: [body]
+
+- term: body
+  literal: thân, phần thân
+  meaning: Dữ liệu chính của request hoặc response. Với webhook, body là tin nhắn viết bằng JSON.
+  example: '{"content": "Xin chào"}'
+  see: [header, JSON]
+
+- term: status code
+  literal: mã trạng thái
+  meaning: Số 3 chữ số trong response cho biết kết quả. 2xx là thành công, 4xx là lỗi do bạn gửi, 5xx là lỗi phía server.
+  example: 204 No Content
+  see: [response, Too Many Requests]
+
+- term: JSON
+  expansion: JavaScript Object Notation
+  literal: cách viết object của JavaScript
+  meaning: Định dạng văn bản để trao đổi dữ liệu. Discord nhận tin nhắn dưới dạng JSON.
+  example: '{"content": "Họp CLB lúc 19:00"}'
+  see: [object, array]
+
+- term: object
+  literal: đối tượng, vật
+  meaning: "Trong JSON, nhóm các cặp \"khóa\": giá trị đặt trong ngoặc nhọn { }."
+  example: '{"title": "Lịch tuần này", "color": 5793266}'
+  see: [JSON, array]
+
+- term: array
+  literal: mảng, dãy xếp hàng
+  meaning: Trong JSON, danh sách các giá trị đặt trong ngoặc vuông [ ].
+  example: '"embeds": [ {...}, {...} ]'
+  see: [JSON, object]
+
+- term: string
+  literal: chuỗi, sợi dây
+  meaning: Kiểu giá trị là chữ. Trong JSON, chuỗi luôn đặt trong nháy kép.
+  example: '"Xin chào"'
+  see: [JSON]
+
+- term: boolean
+  literal: kiểu Boole (theo tên nhà toán học George Boole)
+  meaning: Kiểu giá trị chỉ có đúng hoặc sai. Trong JSON viết true hoặc false, chữ thường.
+  example: '"inline": true'
+  see: [JSON]
+
+- term: "null"
+  literal: rỗng, không có gì
+  meaning: Giá trị đặc biệt trong JSON nghĩa là "không có giá trị". Python viết là None.
+  example: '"thread_name": null'
+  see: [JSON]
+
+# ---- Chương 2: webhook đầu tiên ----
+
+- term: webhook
+  literal: cái móc (hook) trên web
+  meaning: Một URL gắn với một kênh Discord. Gửi POST có body JSON tới URL đó thì tin nhắn hiện trong kênh, không cần đăng nhập hay chạy bot.
+  example: https://discord.com/api/webhooks/<id>/<token>
+  see: [bot, token, secret]
+
+- term: bot
+  expansion: robot
+  literal: người máy
+  meaning: Chương trình chạy liên tục, đăng nhập vào Discord như một người dùng để đọc tin, trả lời lệnh. Phức tạp hơn webhook, cần application và bot token.
+  example: Bot trả lời /help
+  see: [webhook, application, bot token]
+
+- term: token
+  literal: thẻ, vé
+  meaning: "Chuỗi bí mật dùng thay mật khẩu. Phần cuối của webhook URL là token: ai có nó là gửi tin được."
+  example: https://discord.com/api/webhooks/<id>/<token>
+  see: [secret, access token]
+
+- term: Integrations
+  literal: các tích hợp, phần kết nối
+  meaning: Mục trong Server Settings của Discord, nơi tạo và quản lý webhook.
+  example: Server Settings → Integrations → Webhooks
+  see: [webhook]
+
+- term: curl
+  expansion: client URL
+  literal: trình gọi URL
+  meaning: Công cụ dòng lệnh gửi HTTP request. Trên Windows PowerShell phải gõ curl.exe, vì curl là tên khác của Invoke-WebRequest.
+  example: "curl -i -H \"Content-Type: application/json\" -d @message.json \"$WEBHOOK_URL\""
+  see: [HTTP, request]
+
+- term: environment variable
+  literal: biến môi trường
+  meaning: Biến đặt trong terminal (hoặc trên runner) mà mọi chương trình chạy trong đó đọc được. Dùng để giữ webhook URL ngoài code.
+  example: $env:WEBHOOK_URL = '...' hoặc export WEBHOOK_URL='...'
+  see: [.env, secret]
+
+- term: query string
+  literal: chuỗi truy vấn
+  meaning: Phần sau dấu ? ở cuối URL, dạng tên=giá trị, gửi thêm tùy chọn cho server. ?wait=true bảo Discord trả lại tin vừa gửi.
+  example: "$WEBHOOK_URL?wait=true"
+  see: [webhook]
+
+- term: POST
+  literal: gửi đi (như gửi thư)
+  meaning: Method để gửi dữ liệu mới lên server. Gửi tin nhắn qua webhook là một POST; curl có -d thì tự dùng POST.
+  example: curl -d @message.json "$WEBHOOK_URL"
+  see: [method, PATCH]
+
+# ---- Chương 3: tin nhắn đẹp ----
+
+- term: username
+  literal: tên người dùng
+  meaning: Trường của tin nhắn webhook để đổi tên người gửi cho riêng tin đó, không đổi tên webhook.
+  example: '"username": "Nhắc lịch CLB"'
+  see: [avatar]
+
+- term: avatar
+  literal: hình đại diện (gốc tiếng Phạn, hiện thân)
+  meaning: Ảnh nhỏ cạnh tên người gửi. Trường avatar_url cần link công khai tới ảnh PNG hoặc JPG.
+  example: '"avatar_url": "https://github.com/hcmute-dsc.png"'
+  see: [username]
+
+- term: Markdown
+  literal: đánh dấu (chơi chữ với markup)
+  meaning: Cách viết chữ đậm, nghiêng, code, link bằng ký hiệu đơn giản. Discord hỗ trợ trong content và description của embed.
+  example: "**đậm**, *nghiêng*, `code`"
+  see: [embed]
+
+- term: embed
+  literal: nhúng, gắn vào
+  meaning: Khung thông tin có viền màu, tiêu đề, các cột field và footer, gắn vào tin nhắn. Một tin có tối đa 10 embed.
+  example: '"embeds": [{"title": "Sinh hoạt CLB", "color": 5793266}]'
+  see: [field, footer, timestamp]
+
+- term: field
+  literal: ô, trường (trong biểu mẫu)
+  meaning: Một cột name/value trong embed. inline true để xếp các field cạnh nhau.
+  example: '{"name": "Thời gian", "value": "19:00", "inline": true}'
+  see: [embed]
+
+- term: footer
+  literal: chân trang
+  meaning: Dòng chữ nhỏ ở cuối embed.
+  example: '"footer": {"text": "HCMUTE DSC Learning Hub"}'
+  see: [embed]
+
+- term: timestamp
+  literal: dấu thời gian (con dấu ghi giờ)
+  meaning: Trường của embed ghi một thời điểm theo chuẩn ISO 8601. Discord tự đổi sang giờ của người xem.
+  example: '"timestamp": "2026-11-19T12:00:00Z"'
+  see: [ISO 8601, UTC]
+
+- term: ISO 8601
+  expansion: International Organization for Standardization, tiêu chuẩn số 8601
+  literal: tiêu chuẩn quốc tế số 8601
+  meaning: Cách viết ngày giờ thống nhất, năm-tháng-ngàyTgiờ:phút:giây kèm múi giờ. Chữ Z ở cuối nghĩa là giờ UTC.
+  example: "2026-11-19T12:00:00Z"
+  see: [timestamp, UTC]
+
+- term: hex
+  expansion: hexadecimal
+  literal: hệ thập lục phân (cơ số 16)
+  meaning: "Cách viết số bằng 0–9 và A–F, hay dùng cho màu như #5865F2. Trường color của embed lại cần số thập phân nên phải đổi."
+  example: python -c "print(int('5865F2', 16))"
+  see: [embed]
+
+- term: mention
+  literal: nhắc tên
+  meaning: Gọi tên một người, một role hay cả server trong tin nhắn, như <@id> hoặc @everyone. Mention trong content thì người đó bị ping.
+  example: <@123456789012345678>
+  see: [ping, allowed_mentions]
+
+- term: ping
+  literal: tiếng "píng" (gõ nhẹ để gọi)
+  meaning: Thông báo Discord gửi tới người được mention, làm điện thoại của họ báo.
+  example: "@everyone làm cả server bị ping"
+  see: [mention]
+
+- term: allowed_mentions
+  literal: các mention được phép
+  meaning: Trường của tin nhắn quy định mention nào được ping thật. parse rỗng thì không ai bị ping; users liệt kê đúng những id được ping.
+  example: '"allowed_mentions": {"parse": []}'
+  see: [mention, ping]
+
+- term: role
+  literal: vai trò
+  meaning: Nhóm quyền và danh hiệu trong server Discord, ví dụ Mentor. Mention một role là <@&id role>.
+  example: <@&id role>
+  see: [mention]
+
+- term: Developer Mode
+  literal: chế độ nhà phát triển
+  meaning: Tùy chọn trong User Settings → Advanced của Discord. Bật lên thì chuột phải vào người, kênh, tin nhắn sẽ có mục Copy ID.
+  example: Copy User ID
+  see: [user ID]
+
+# ---- Chương 4: gửi từ code ----
+
+- term: urllib
+  expansion: URL library
+  literal: thư viện URL
+  meaning: Thư viện có sẵn của Python để gửi HTTP request, không cần cài thêm gì.
+  example: urllib.request.urlopen(request, timeout=10)
+  see: [User-Agent, timeout]
+
+- term: User-Agent
+  literal: tác nhân người dùng (chương trình thay mặt người dùng)
+  meaning: Header cho server biết chương trình nào đang gửi request. Discord có thể chặn tên mặc định của urllib bằng lỗi 403, nên phải tự đặt.
+  example: '"User-Agent": "dsc-webhook-lesson/1.0"'
+  see: [header, urllib]
+
+- term: timeout
+  literal: hết giờ
+  meaning: Thời gian chờ tối đa. Quá thời gian đó mà server chưa trả lời thì script dừng thay vì chờ mãi.
+  example: timeout=10
+  see: [urllib]
+
+- term: .env
+  expansion: environment
+  literal: (file) môi trường
+  meaning: File văn bản cạnh script, mỗi dòng KEY=VALUE, để giữ secret như webhook URL ngoài code. Phải có trong .gitignore.
+  example: WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<token>
+  see: [environment variable, .gitignore, secret]
+
+- term: Node.js
+  literal: (Node = nút, điểm nối)
+  meaning: Chương trình chạy JavaScript ngoài trình duyệt. Có sẵn fetch để gửi HTTP request từ Node 18.
+  example: node --env-file=.env send.mjs "Xin chào"
+  see: [fetch]
+
+- term: fetch
+  literal: đi lấy, mang về
+  meaning: Hàm có sẵn trong Node.js và trình duyệt để gửi HTTP request. fetch không báo lỗi khi gặp 400 hay 404, phải tự kiểm tra response.ok.
+  example: "await fetch(url, { method: \"POST\", body: JSON.stringify(payload) })"
+  see: [Node.js, await]
+
+- term: await
+  literal: chờ đợi
+  meaning: Từ khóa JavaScript để chờ một việc chạy nền (như fetch) xong rồi mới chạy dòng tiếp theo. File .mjs dùng được await ở ngoài hàm.
+  example: const response = await fetch(url)
+  see: [fetch]
+
+- term: --env-file
+  literal: file môi trường
+  meaning: Tùy chọn của lệnh node để nạp các biến trong file .env vào biến môi trường trước khi chạy script.
+  example: node --env-file=.env send.mjs
+  see: [.env, Node.js]
+
+# ---- Chương 5: giữ bí mật ----
+
+- term: secret
+  literal: bí mật
+  meaning: "Bất cứ thứ gì cho phép người khác hành động thay bạn: mật khẩu, token, API key, webhook URL, Client Secret."
+  example: DISCORD_WEBHOOK_URL trong GitHub Secrets
+  see: [token, .env, GitHub Secrets]
+
+- term: .gitignore
+  literal: (file) Git bỏ qua
+  meaning: File liệt kê những file Git không theo dõi. Thêm .env vào đây trước lần commit đầu tiên.
+  example: .env
+  see: [.env, commit]
+
+- term: .env.example
+  literal: (file) .env mẫu
+  meaning: File mẫu được commit, có tên biến nhưng không có giá trị thật, để người khác biết cần đặt biến nào.
+  example: WEBHOOK_URL=
+  see: [.env]
+
+- term: commit
+  literal: cam kết, chốt lại
+  meaning: Một lần lưu ảnh chụp các file vào lịch sử Git. Secret đã commit thì vẫn nằm trong lịch sử dù commit sau xóa đi.
+  example: git commit -m "Thêm script gửi thông báo"
+  see: [staged, .gitignore]
+
+- term: staged
+  literal: đã đưa lên sân khấu (chờ diễn)
+  meaning: Những thay đổi đã git add, sẽ vào commit tiếp theo. git diff --staged cho xem chúng trước khi commit.
+  example: git diff --staged
+  see: [commit]
+
+- term: GitHub Actions
+  literal: các hành động của GitHub
+  meaning: Dịch vụ của GitHub chạy workflow trên máy của GitHub (runner) khi có sự kiện như push, theo lịch, hoặc bấm tay.
+  example: tab Actions → Run workflow
+  see: [workflow, runner]
+
+- term: workflow
+  literal: luồng công việc
+  meaning: File YAML trong .github/workflows/ mô tả khi nào chạy và chạy các job, step nào trên GitHub Actions.
+  example: .github/workflows/notify.yml
+  see: [GitHub Actions, job, workflow_dispatch]
+
+- term: GitHub Secrets
+  literal: các bí mật của GitHub
+  meaning: Chỗ cất secret của repo cho GitHub Actions. Lưu xong không ai xem lại được giá trị, kể cả bạn; workflow đọc qua secrets.TÊN.
+  example: Settings → Secrets and variables → Actions
+  see: [secret, workflow]
+
+- term: workflow_dispatch
+  literal: phát lệnh chạy workflow
+  meaning: Sự kiện cho phép chạy workflow bằng tay ở tab Actions, nút Run workflow. Nên luôn có để chạy thử.
+  example: "on: workflow_dispatch"
+  see: [workflow, schedule]
+
+- term: runner
+  literal: người chạy
+  meaning: Máy ảo GitHub cấp để chạy một job, ví dụ ubuntu-latest. Chạy xong thì bị xóa.
+  example: "runs-on: ubuntu-latest"
+  see: [GitHub Actions, job]
+
+- term: jq
+  expansion: JSON query
+  literal: truy vấn JSON
+  meaning: Công cụ dòng lệnh đọc và tạo JSON. jq -n --arg tạo JSON an toàn từ chữ người dùng gõ, kể cả khi có dấu nháy.
+  example: "jq -n --arg text \"$TEXT\" '{content: $text}'"
+  see: [JSON]
+
+- term: fork
+  literal: cái nĩa, ngã rẽ
+  meaning: Bản sao một repo sang tài khoản khác. Workflow chạy từ pull request của fork không đọc được secret của repo gốc.
+  example: Nút Fork trên trang repo
+  see: [GitHub Secrets]
+
+# ---- Chương 6: chạy theo lịch ----
+
+- term: cron
+  expansion: chronos (tiếng Hy Lạp, thời gian)
+  literal: (bộ hẹn) thời gian
+  meaning: Cách viết lịch chạy bằng 5 trường, phút, giờ, ngày, tháng, thứ. GitHub Actions hiểu cron theo giờ UTC.
+  example: 0 12 * * 4
+  see: [schedule, UTC]
+
+- term: schedule
+  literal: lịch, thời gian biểu
+  meaning: Sự kiện cho GitHub tự chạy workflow theo biểu thức cron, kể cả khi máy bạn tắt. Có thể trễ vài phút.
+  example: "schedule: - cron: '0 12 * * 4'"
+  see: [cron, workflow_dispatch]
+
+- term: UTC
+  expansion: Coordinated Universal Time
+  literal: giờ phối hợp quốc tế
+  meaning: Giờ chuẩn thế giới, không theo múi giờ nào. Việt Nam là UTC+7, nên giờ cron bằng giờ Việt Nam trừ 7.
+  example: 19:00 giờ Việt Nam = 12:00 UTC
+  see: [cron, ISO 8601]
+
+- term: job
+  literal: công việc
+  meaning: Một nhóm step trong workflow, chạy trên một runner. Các job chạy song song trừ khi có needs.
+  example: "jobs: test: ..."
+  see: [workflow, needs, runner]
+
+- term: needs
+  literal: cần (có trước)
+  meaning: Khai báo job này phải chờ job khác xong mới chạy.
+  example: "needs: test"
+  see: [job, failure()]
+
+- term: failure()
+  literal: (khi) thất bại
+  meaning: Điều kiện trong if, đúng khi một job trong needs bị lỗi. Dùng cho job báo lỗi vào Discord.
+  example: "if: failure()"
+  see: [needs, job]
+
+- term: log
+  literal: nhật ký (sổ ghi hành trình tàu)
+  meaning: Những dòng chương trình in ra khi chạy. GitHub Actions lưu log của mỗi lần chạy; GitHub che secret thành *** trong log.
+  example: "[lần 1] 429 rate limit"
+  see: [GitHub Actions]
+
+# ---- Chương 7: rate limit ----
+
+- term: rate limit
+  literal: giới hạn tốc độ
+  meaning: Số request tối đa được gửi trong một khoảng thời gian. Gửi nhanh hơn thì Discord trả 429.
+  example: X-RateLimit-Limit 5
+  see: [Too Many Requests, retry_after]
+
+- term: Too Many Requests
+  literal: quá nhiều yêu cầu
+  meaning: Tên của status code 429, khi bạn gửi vượt rate limit. Tin đó không được đăng.
+  example: HTTP/1.1 429 Too Many Requests
+  see: [rate limit, retry_after, status code]
+
+- term: retry_after
+  literal: thử lại sau
+  meaning: Số giây phải chờ trước khi gửi lại, nằm trong body JSON của response 429. Có thể là số lẻ.
+  example: '{"retry_after": 0.512}'
+  see: [Too Many Requests, retry]
+
+- term: X-RateLimit-Remaining
+  literal: (header) giới hạn tốc độ, còn lại
+  meaning: Header cho biết còn gửi được bao nhiêu request trong đợt hiện tại. Có trong mọi response của Discord.
+  example: "X-RateLimit-Remaining: 0"
+  see: [rate limit, header]
+
+- term: IP
+  expansion: Internet Protocol (address)
+  literal: (địa chỉ) giao thức Internet
+  meaning: Địa chỉ của máy trên mạng. Gửi quá nhiều request lỗi thì Discord chặn tạm thời cả IP đó.
+  example: 203.0.113.7
+  see: [rate limit]
+
+- term: retry
+  literal: thử lại
+  meaning: Gửi lại request sau khi lỗi tạm thời (429, 5xx, mất mạng), có chờ và có số lần thử tối đa. Lỗi 4xx khác thì không retry.
+  example: MAX_ATTEMPTS = 3
+  see: [attempt, backoff, retry_after]
+
+- term: attempt
+  literal: lần thử
+  meaning: Một lần gửi request trong vòng thử lại. Luôn giới hạn số lần thử, ví dụ 3.
+  example: "[lần 2] Đã gửi, status 204"
+  see: [retry]
+
+- term: backoff
+  literal: lùi lại
+  meaning: Chờ lâu dần giữa các lần thử lại, ví dụ 2 rồi 4 giây (tăng gấp đôi), để không dồn request khi server đang gặp sự cố.
+  example: time.sleep(2 ** attempt)
+  see: [retry]
+
+- term: exit code
+  literal: mã thoát
+  meaning: Số chương trình trả lại khi kết thúc. 0 là thành công, khác 0 là lỗi; GitHub Actions dựa vào nó để đánh dấu bước bị đỏ.
+  example: sys.exit(1)
+  see: [failure()]
+
+# ---- Chương 8: Discord application ----
+
+- term: application
+  literal: ứng dụng
+  meaning: Hồ sơ của app bạn trên Discord, gồm tên, icon, mô tả. Bot và OAuth2 đều gắn với một application.
+  example: Developer Portal → New Application
+  see: [Developer Portal, OAuth2, bot]
+
+- term: Developer Portal
+  literal: cổng thông tin cho nhà phát triển
+  meaning: Trang web của Discord để tạo và quản lý application, lấy Client ID, Client Secret, khai báo redirect.
+  example: https://discord.com/developers/applications
+  see: [application]
+
+- term: Client ID
+  literal: mã định danh máy khách
+  meaning: Số định danh công khai của application, cũng là Application ID. Nằm sẵn trong link đăng nhập.
+  example: client_id=123456789012345678
+  see: [Client Secret, application]
+
+- term: Client Secret
+  literal: bí mật của máy khách
+  meaning: Mật khẩu của application, dùng khi đổi code lấy access token. Ai có nó có thể giả làm app của bạn. Discord chỉ hiện một lần.
+  example: DISCORD_CLIENT_SECRET trong .env
+  see: [Client ID, secret, authorization code]
+
+- term: Public Key
+  literal: khóa công khai
+  meaning: Khóa dùng để kiểm tra chữ ký của request Discord gửi tới bot. Công khai được vì không ký được gì. Track này chưa dùng.
+  example: Mã công khai trên trang General Information
+  see: [application]
+
+- term: bot token
+  literal: thẻ (mật khẩu) của bot
+  meaning: Secret để chương trình đăng nhập làm bot. Ai có nó điều khiển được bot của bạn.
+  example: Tab Bot → Reset Token
+  see: [bot, token, secret]
+
+- term: Team
+  literal: nhóm
+  meaning: Nhóm trên Developer Portal để nhiều người cùng sở hữu application, để app không phụ thuộc một tài khoản.
+  example: Developer Portal → Teams
+  see: [application]
+
+- term: OAuth2
+  expansion: Open Authorization 2.0
+  literal: ủy quyền mở, phiên bản 2
+  meaning: Chuẩn cho phép người dùng đồng ý để app biết họ là ai trên Discord mà không đưa mật khẩu cho app.
+  example: https://discord.com/oauth2/authorize?client_id=...&scope=identify
+  see: [authorization code, access token, scope]
+
+- term: authorization code
+  literal: mã ủy quyền
+  meaning: Mã Discord gửi về /callback sau khi người dùng đồng ý. Chỉ dùng được một lần, phải kèm Client Secret để đổi ra access token.
+  example: /callback?code=...&state=...
+  see: [OAuth2, access token, Client Secret]
+
+- term: access token
+  literal: thẻ ra vào
+  meaning: Token app nhận được sau khi đổi code, dùng để gọi API thay người dùng trong phạm vi scope. Giữ như một secret.
+  example: "Authorization: Bearer <access_token>"
+  see: [authorization code, scope, token]
+
+- term: scope
+  literal: phạm vi
+  meaning: Danh sách quyền app xin người dùng. Chỉ xin đúng cái cần; bài này chỉ xin identify.
+  example: scope=identify
+  see: [OAuth2]
+
+- term: redirect
+  literal: chuyển hướng
+  meaning: Địa chỉ Discord đưa người dùng về sau khi đồng ý. Phải khai báo trước trên Developer Portal và khớp từng ký tự.
+  example: http://localhost:8000/callback
+  see: [OAuth2, Developer Portal]
+
+- term: state
+  literal: trạng thái
+  meaning: Chuỗi ngẫu nhiên app gửi đi và Discord trả lại nguyên văn ở /callback. App kiểm tra nó để chặn CSRF.
+  example: secrets.token_urlsafe(16)
+  see: [CSRF, OAuth2]
+
+- term: CSRF
+  expansion: Cross-Site Request Forgery
+  literal: giả mạo request từ trang khác
+  meaning: Kiểu tấn công dụ người dùng mở một link do kẻ xấu tạo sẵn, để app làm việc mà người dùng không định làm.
+  example: Kẻ xấu gửi link /callback?code=... của họ
+  see: [state]
+
+- term: user ID
+  literal: mã định danh người dùng
+  meaning: Số định danh của một tài khoản Discord, dạng chuỗi số dài, không bao giờ đổi kể cả khi đổi tên. Dùng để mention đúng người.
+  example: <@111111111111111111>
+  see: [mention, Developer Mode]
+
+- term: PATCH
+  literal: miếng vá
+  meaning: Method để sửa một phần dữ liệu đã có. Gửi PATCH tới webhook URL/messages/<id> để sửa tin đã gửi mà không ping lại.
+  example: curl -X PATCH "$WEBHOOK_URL/messages/$MESSAGE_ID" -d @message.json
+  see: [method, POST]
+
+- term: edited
+  literal: đã chỉnh sửa
+  meaning: Chữ Discord hiện cạnh tin nhắn đã bị sửa, tiếng Việt là "(đã chỉnh sửa)". Sửa tin không gửi thông báo mới.
+  example: (edited)
+  see: [PATCH]
+
+# ---- Chương 9: dự án cuối ----
+
+- term: RSS
+  expansion: Really Simple Syndication
+  literal: phân phối nội dung thật đơn giản
+  meaning: File XML một trang web cung cấp, liệt kê các bài đăng mới, để chương trình khác đọc tự động.
+  example: https://example.com/feed.xml
+  see: [schedule]
+
+- term: README
+  literal: đọc tôi (đọc trước)
+  meaning: File giới thiệu ở thư mục gốc repo, nói repo làm gì, cài và chạy thế nào. GitHub hiện nó ngay trang repo.
+  example: README.md
+  see: [commit]
+
+- term: pull_request
+  literal: yêu cầu kéo (thay đổi vào)
+  meaning: Sự kiện của GitHub Actions, chạy workflow khi có pull request mới hay được cập nhật.
+  example: "on: pull_request: types: [opened]"
+  see: [workflow, fork]
+
+- term: event
+  literal: sự kiện
+  meaning: Chuyện xảy ra trên GitHub làm workflow chạy, như push, pull_request, schedule. Dữ liệu của nó nằm trong github.event.
+  example: github.event.pull_request.title
+  see: [workflow, pull_request, schedule]

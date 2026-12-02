@@ -8,6 +8,7 @@ objectives:
   - "Đổi giờ Việt Nam sang giờ UTC cho schedule của GitHub Actions"
   - "Viết workflow tự gửi nhắc lịch vào Discord mỗi tuần"
 authors: [github:TienNHM]
+terms: [cron, schedule, UTC]
 ---
 
 # Chạy workflow theo lịch với cron

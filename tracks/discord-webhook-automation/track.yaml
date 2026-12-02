@@ -8,7 +8,7 @@ title: "Tự động hoá với Discord"
 summary: "Học HTTP và JSON qua việc có ích ngay: gửi thông báo vào Discord bằng webhook, để máy tự gửi theo lịch, rồi cho người dùng đăng nhập bằng Discord với OAuth2."
 language: vi
 level: beginner
-estimatedHours: 17
+estimatedHours: 21
 tags: [discord, webhook, http, json, automation, oauth2]
 outcomes:
   - "Đọc được một HTTP request và response: method, header, body JSON, status code"

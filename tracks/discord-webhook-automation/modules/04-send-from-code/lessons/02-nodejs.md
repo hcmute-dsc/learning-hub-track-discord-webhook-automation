@@ -2,12 +2,13 @@
 uid: 943a5f44-89ea-4902-8a30-336dbd5bafde
 slug: nodejs
 title: "Gửi bằng Node.js"
-estimatedMinutes: 30
+estimatedMinutes: 35
 objectives:
   - "Gửi tin nhắn webhook bằng fetch có sẵn trong Node.js"
   - "Nạp WEBHOOK_URL từ file .env bằng node --env-file"
   - "Xử lý response không thành công và lỗi mạng"
 authors: [github:TienNHM]
+terms: [Node.js, fetch, await, --env-file]
 ---
 
 # Gửi bằng Node.js
@@ -79,3 +80,14 @@ rồi chạy `git status`: `.env` không được xuất hiện trong danh sách
 
 - Chạy `node send.mjs` không có `--env-file`: script dừng với `Chưa đặt biến môi trường WEBHOOK_URL`.
 - Sửa một ký tự trong token ở `.env`: `Discord trả lỗi 401` hoặc `404`.
+
+## Gửi embed
+
+Thay `payload` bằng object có `embeds` như chương 3. Trường `timestamp` cần thời điểm theo chuẩn ISO 8601: `new Date().toISOString()` cho chuỗi như `2026-12-02T08:30:00.123Z` (giờ UTC, Discord tự đổi sang giờ của người xem).
+
+```js
+const payload = {
+  embeds: [{ title: "Tiêu đề", description: "Nội dung", timestamp: new Date().toISOString() }],
+  allowed_mentions: { parse: [] },
+};
+```

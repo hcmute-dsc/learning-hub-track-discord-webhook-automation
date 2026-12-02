@@ -8,6 +8,7 @@ objectives:
   - "Đưa link tới lần chạy bị lỗi vào tin nhắn"
   - "Đưa dữ liệu từ GitHub vào JSON an toàn bằng jq --arg"
 authors: [github:TienNHM]
+terms: [job, needs, failure(), log]
 ---
 
 # Báo vào Discord khi workflow lỗi
@@ -27,7 +28,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Run tests
         run: ./run-tests.sh
 

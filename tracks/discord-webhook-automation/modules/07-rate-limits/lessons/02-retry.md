@@ -8,6 +8,7 @@ objectives:
   - "Chờ theo retry_after khi gặp 429, chờ tăng dần khi gặp 5xx"
   - "Dừng ngay với lỗi 4xx khác 429 và in log dễ đọc"
 authors: [github:TienNHM]
+terms: [retry, attempt, backoff, exit code]
 ---
 
 # Thử lại có giới hạn

@@ -8,6 +8,7 @@ objectives:
   - "Tìm ra lỗi cú pháp JSON hay gặp"
   - "Kiểm tra một file JSON bằng python -m json.tool hoặc node"
 authors: [github:TienNHM]
+terms: [JSON, object, array, string, boolean, "null"]
 ---
 
 # JSON trong 15 phút
@@ -57,8 +58,13 @@ JSON không có comment. Muốn ghi chú thì ghi ở chỗ khác.
 
 Lưu ví dụ ở trên vào `message.json`, rồi chạy một trong hai lệnh:
 
-```bash
+```powershell os=windows
 python -m json.tool message.json
+node -e "console.log(JSON.parse(require('fs').readFileSync('message.json', 'utf8')))"
+```
+
+```bash os=macos,linux
+python3 -m json.tool message.json
 node -e "console.log(JSON.parse(require('fs').readFileSync('message.json', 'utf8')))"
 ```
 

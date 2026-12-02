@@ -2,12 +2,13 @@
 uid: 5d851641-8d1c-4c50-b562-05d58c9a376f
 slug: python
 title: "Gửi bằng Python"
-estimatedMinutes: 30
+estimatedMinutes: 40
 objectives:
   - "Gửi tin nhắn webhook bằng thư viện chuẩn urllib, không cài thêm gì"
   - "Đọc webhook URL từ biến môi trường và dừng có thông báo khi thiếu"
   - "Xử lý lỗi HTTP và lỗi mạng thay vì để script văng traceback"
 authors: [github:TienNHM]
+terms: [urllib, User-Agent, timeout, .env]
 ---
 
 # Gửi bằng Python
@@ -65,8 +66,12 @@ Những điểm đáng chú ý:
 
 Đặt `WEBHOOK_URL` như chương 2 (trong cùng terminal), rồi:
 
-```bash
+```powershell os=windows
 python send.py "Tin nhắn từ Python"
+```
+
+```bash os=macos,linux
+python3 send.py "Tin nhắn từ Python"
 ```
 
 Kết quả: `Đã gửi, status 204`. Bỏ trống phần chữ thì script gửi câu mặc định.
@@ -79,5 +84,54 @@ Kết quả: `Đã gửi, status 204`. Bỏ trống phần chữ thì script g�
 ## Gửi embed
 
 Thay `payload` bằng một `dict` có `embeds` như chương 3. Python dùng `True`/`False`/`None`; `json.dumps` tự đổi thành `true`/`false`/`null`.
+
+Trường `timestamp` của embed cần thời điểm theo chuẩn ISO 8601 (chương 3). Lấy giờ hiện tại theo UTC rồi đổi sang chuỗi ISO:
+
+```python
+from datetime import datetime, timezone
+
+payload = {
+    "embeds": [{
+        "title": "Tiêu đề",
+        "description": "Nội dung",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }],
+    "allowed_mentions": {"parse": []},
+}
+```
+
+`datetime.now(timezone.utc)` là giờ hiện tại ở múi giờ UTC; `.isoformat()` cho chuỗi như `2026-12-02T08:30:00.123456+00:00`. Discord tự đổi sang giờ của người xem.
+
+## Đọc WEBHOOK_URL từ file .env
+
+Đặt biến môi trường mỗi lần mở terminal thì dễ quên. Cách thường dùng là ghi nó vào file `.env` cạnh script:
+
+```text
+WEBHOOK_URL=https://discord.com/api/webhooks/<id>/<token>
+```
+
+Thư viện chuẩn của Python không đọc `.env`. Thêm hàm nhỏ này vào `send.py`, ngay dưới các dòng `import`, và gọi nó **trước** dòng `os.environ.get("WEBHOOK_URL")`:
+
+```python
+def load_env(path=".env"):
+    """Đọc từng dòng KEY=VALUE trong .env vào biến môi trường, nếu file tồn tại."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as env_file:
+        for line in env_file:
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip())
+
+
+load_env()
+```
+
+- Dòng trống và dòng bắt đầu bằng `#` (ghi chú) được bỏ qua.
+- `split("=", 1)` chỉ cắt ở dấu `=` đầu tiên, vì giá trị có thể chứa `=`.
+- `setdefault` không ghi đè biến đã đặt sẵn trong terminal.
+
+**Trước khi `git add`**, tạo file `.gitignore` có dòng `.env`, rồi chạy `git status`: `.env` không được xuất hiện trong danh sách. Chương 5 nói kỹ hơn. Muốn dùng thư viện thì [python-dotenv](https://pypi.org/project/python-dotenv/) làm đúng việc này (`pip install python-dotenv`).
 
 Thư viện [requests](https://requests.readthedocs.io/) viết gọn hơn (`requests.post(url, json=payload)`), nhưng cần `pip install requests`. Bài này dùng `urllib` để chạy được ngay.
