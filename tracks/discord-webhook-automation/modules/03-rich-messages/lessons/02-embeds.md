@@ -8,6 +8,7 @@ objectives:
   - "Đổi mã màu hex sang số thập phân cho trường color"
   - "Biết các giới hạn chính của embed"
 authors: [github:TienNHM]
+terms: [embed, field, footer, timestamp, ISO 8601, hex]
 ---
 
 # Embed: thẻ thông tin có màu
@@ -48,8 +49,13 @@ authors: [github:TienNHM]
 
 Màu thường viết dạng hex như `#5865F2`, nhưng `color` cần số thập phân. Đổi bằng:
 
-```bash
+```powershell os=windows
 python -c "print(int('5865F2', 16))"
+node -e "console.log(parseInt('5865F2', 16))"
+```
+
+```bash os=macos,linux
+python3 -c "print(int('5865F2', 16))"
 node -e "console.log(parseInt('5865F2', 16))"
 ```
 

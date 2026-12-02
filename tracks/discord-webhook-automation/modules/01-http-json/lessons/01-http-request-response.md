@@ -8,6 +8,7 @@ objectives:
   - "Đọc được status code và biết nhóm 2xx, 4xx, 5xx nghĩa là gì"
   - "Dùng curl -i để xem cả header lẫn body của response"
 authors: [github:TienNHM]
+terms: [HTTP, request, response, method, header, body, status code]
 ---
 
 # Request và response

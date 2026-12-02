@@ -8,6 +8,7 @@ objectives:
   - "Dùng secret trong một workflow GitHub Actions chạy bằng tay"
   - "Biết secret được che trong log, và những giới hạn của nó"
 authors: [github:TienNHM]
+terms: [GitHub Actions, workflow, GitHub Secrets, workflow_dispatch, runner, jq, fork]
 ---
 
 # GitHub Secrets cho GitHub Actions

@@ -7,6 +7,7 @@ objectives:
   - "Chọn một ý tưởng bot thông báo vừa sức"
   - "Biết bài nộp cần có gì và được chấm theo tiêu chí nào"
 authors: [github:TienNHM]
+terms: [RSS, README, pull_request, event]
 ---
 
 # Hướng dẫn dự án cuối

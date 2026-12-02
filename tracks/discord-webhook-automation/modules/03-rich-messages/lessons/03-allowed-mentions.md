@@ -7,6 +7,7 @@ objectives:
   - "Giải thích vì sao tin nhắn tự động có thể vô tình ping cả server"
   - "Dùng allowed_mentions để tắt mọi mention, hoặc chỉ cho phép một người"
 authors: [github:TienNHM]
+terms: [mention, ping, allowed_mentions, role, Developer Mode]
 ---
 
 # Mention an toàn với allowed_mentions

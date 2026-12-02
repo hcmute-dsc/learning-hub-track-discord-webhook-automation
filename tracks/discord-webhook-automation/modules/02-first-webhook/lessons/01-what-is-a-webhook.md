@@ -8,6 +8,7 @@ objectives:
   - "Tạo một webhook trong server riêng và copy được webhook URL"
   - "Biết vì sao webhook URL phải giữ bí mật"
 authors: [github:TienNHM]
+terms: [webhook, bot, token, Integrations]
 ---
 
 # Webhook là gì

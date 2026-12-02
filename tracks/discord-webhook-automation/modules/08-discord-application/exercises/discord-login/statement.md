@@ -19,4 +19,14 @@ Link repo GitHub public. README gồm:
 - các biến môi trường cần đặt và lệnh chạy;
 - ảnh chụp (hoặc GIF) trang sau khi đăng nhập và tin chào mừng trong Discord. **Che id** trong ảnh.
 
-Trước khi push, tìm secret trong toàn bộ lịch sử commit: `git log -p | grep -i "client_secret\|discord.com/api/webhooks/"`. Lỡ commit Client Secret thì bấm **Đặt lại Secret** trên Developer Portal trước, rồi mới sửa repo (giống cách xử lý webhook URL ở chương 5).
+Trước khi push, tìm secret trong toàn bộ lịch sử commit:
+
+```powershell os=windows
+git log -p | Select-String "client_secret|discord.com/api/webhooks/"
+```
+
+```bash os=macos,linux
+git log -p | grep -i "client_secret\|discord.com/api/webhooks/"
+```
+
+Không được có kết quả nào là secret thật. Lỡ commit Client Secret thì bấm **Đặt lại Secret** trên Developer Portal trước, rồi mới sửa repo (giống cách xử lý webhook URL ở chương 5).

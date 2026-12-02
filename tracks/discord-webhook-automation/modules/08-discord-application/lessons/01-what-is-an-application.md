@@ -8,6 +8,7 @@ objectives:
   - "Tạo một Discord application trên Developer Portal"
   - "Biết thông tin nào của application là công khai, thông tin nào phải giữ bí mật"
 authors: [github:TienNHM]
+terms: [application, Developer Portal, Client ID, Client Secret, Public Key, bot token, Team]
 ---
 
 # Webhook, bot và Discord application

@@ -4,7 +4,7 @@ title: "Script gửi thông báo"
 type: project
 difficulty: medium
 lesson: python
-estimatedMinutes: 90
+estimatedMinutes: 120
 requiresReview: true
 prerequisites:
   - discord-webhook-automation/rich-messages/announcement-embed

@@ -8,6 +8,7 @@ objectives:
   - "Gửi tin nhắn bằng curl từ một file JSON"
   - "Đọc kết quả 204, 200 và các lỗi 4xx thường gặp"
 authors: [github:TienNHM]
+terms: [curl, environment variable, POST, query string]
 ---
 
 # Gửi tin nhắn đầu tiên bằng curl

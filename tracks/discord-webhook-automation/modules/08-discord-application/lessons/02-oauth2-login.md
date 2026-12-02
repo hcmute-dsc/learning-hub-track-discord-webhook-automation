@@ -8,6 +8,7 @@ objectives:
   - "Khai báo redirect, lấy Client Secret và chỉ xin scope identify"
   - "Chạy được một trang nhỏ cho người dùng đăng nhập bằng Discord, có kiểm tra state"
 authors: [github:TienNHM]
+terms: [OAuth2, authorization code, access token, scope, redirect, state, CSRF]
 ---
 
 # Đăng nhập bằng Discord với OAuth2
@@ -208,7 +209,17 @@ if __name__ == "__main__":
     HTTPServer(("localhost", 8000), Handler).serve_forever()
 ```
 
-Chạy `python login.py`, mở `http://localhost:8000` trong trình duyệt, bấm **Phê duyệt** (Authorize). Trang hiện `Xin chào <tên của bạn>! id Discord của bạn là ...`. Bấm `Ctrl+C` trong terminal để tắt.
+Chạy script:
+
+```powershell os=windows
+python login.py
+```
+
+```bash os=macos,linux
+python3 login.py
+```
+
+Mở `http://localhost:8000` trong trình duyệt, bấm **Phê duyệt** (Authorize). Trang hiện `Xin chào <tên của bạn>! id Discord của bạn là ...`. Bấm `Ctrl+C` trong terminal để tắt.
 
 ## Đọc hiểu từng phần
 

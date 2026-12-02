@@ -2,12 +2,13 @@
 uid: d46daad7-6574-40e5-851c-a255192b24a9
 slug: mention-by-id
 title: "Tag đúng người bằng id Discord"
-estimatedMinutes: 15
+estimatedMinutes: 20
 objectives:
   - "Dùng id lấy được từ OAuth2 để tag đúng người, và chỉ người đó, qua webhook"
   - "Biết mention trong embed không gửi thông báo, mention trong content thì có"
   - "Sửa một tin đã gửi qua webhook mà không làm ai bị ping lại"
 authors: [github:TienNHM]
+terms: [user ID, PATCH, edited]
 ---
 
 # Tag đúng người bằng id Discord
@@ -87,8 +88,27 @@ Gửi JSON này bằng hàm `send` của chương 7 là xong. Danh sách `users`
 
 Đăng bảng xong mới phát hiện thiếu một người? Không cần đăng tin mới, hãy **sửa** tin cũ.
 
-1. Khi gửi, thêm `?wait=true` vào cuối webhook URL. Discord trả `200` kèm toàn bộ tin nhắn, trong đó có `id`, thay vì `204` không có nội dung. Lưu `id` này lại.
-2. Khi cần sửa, gửi `PATCH` tới `<webhook URL>/messages/<id tin nhắn>` với nội dung mới:
+1. Khi gửi, thêm `?wait=true` vào cuối webhook URL. Discord trả `200` kèm toàn bộ tin nhắn, trong đó có `id`, thay vì `204` không có nội dung:
+
+```powershell os=windows
+curl.exe "$($env:WEBHOOK_URL)?wait=true" -H "Content-Type: application/json" -d "@message.json"
+```
+
+```bash os=macos,linux
+curl "$WEBHOOK_URL?wait=true" -H "Content-Type: application/json" -d @message.json
+```
+
+2. Trong JSON in ra, chép giá trị `"id"` ở cấp ngoài cùng (không phải `id` nằm trong `"author"`, đó là id của webhook). Lưu nó vào biến `MESSAGE_ID` trong cùng terminal:
+
+```powershell os=windows
+$MESSAGE_ID = "dán id tin nhắn"
+```
+
+```bash os=macos,linux
+MESSAGE_ID="dán id tin nhắn"
+```
+
+3. Khi cần sửa, sửa `message.json` rồi gửi `PATCH` tới `<webhook URL>/messages/<id tin nhắn>`:
 
 ```powershell os=windows
 curl.exe -X PATCH "$($env:WEBHOOK_URL)/messages/$MESSAGE_ID" -H "Content-Type: application/json" -d "@message.json"
