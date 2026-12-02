@@ -1,4 +1,4 @@
-Làm theo bài **Gửi tin nhắn đầu tiên bằng curl**, trong server riêng của bạn.
+Làm theo bài [**Gửi tin nhắn đầu tiên bằng curl**](../../lessons/02-send-with-curl.md), trong server riêng của bạn.
 
 1. Đặt biến `WEBHOOK_URL`.
 2. Gửi một tin nhắn giới thiệu bản thân từ file `message.json`, kiểm tra status là `204`.

@@ -13,7 +13,7 @@ terms: [application, Developer Portal, Client ID, Client Secret, Public Key, bot
 
 # Webhook, bot và Discord application
 
-Từ chương 2 tới giờ, mọi tin nhắn đều đi qua **webhook**: một URL, gửi `POST` là tin hiện trong kênh. Webhook chỉ làm được một chiều: **gửi tin vào một kênh**. Nó không biết ai đang đọc tin, và không biết người dùng trang web của bạn là ai trên Discord.
+Từ [chương 2](../../02-first-webhook/lessons/01-what-is-a-webhook.md) tới giờ, mọi tin nhắn đều đi qua **webhook**: một URL, gửi `POST` là tin hiện trong kênh. Webhook chỉ làm được một chiều: **gửi tin vào một kênh**. Nó không biết ai đang đọc tin, và không biết người dùng trang web của bạn là ai trên Discord.
 
 Muốn làm nhiều hơn thế thì cần một **Discord application**.
 
@@ -24,7 +24,7 @@ Muốn làm nhiều hơn thế thì cần một **Discord application**.
 | Làm được gì | Gửi, sửa, xóa tin trong **một** kênh | Đọc tin, trả lời lệnh, quản lý server | Hỏi người dùng "bạn là ai trên Discord" |
 | Cần application không | Không | Có | Có |
 | Bí mật cần giữ | Webhook URL | Bot token | Client Secret |
-| Ví dụ | Nhắc lịch hằng tuần (chương 6) | Bot trả lời `/help` | Nút "Kết nối Discord" của Learning Hub |
+| Ví dụ | Nhắc lịch hằng tuần ([chương 6](../../06-scheduled-automation/lessons/01-cron-schedule.md)) | Bot trả lời `/help` | Nút "Kết nối Discord" của Learning Hub |
 
 Application giống một **hồ sơ** của app bạn trên Discord: tên, icon, mô tả. Bot và OAuth2 đều gắn với một application. Một application có thể chỉ dùng OAuth2, không cần bot.
 
@@ -43,7 +43,7 @@ Application giống một **hồ sơ** của app bạn trên Discord: tên, icon
 Trên trang này:
 
 - **Tên**, **Biểu tượng ứng dụng** và **Mô tả** hiện trên màn hình xin quyền mà người dùng thấy khi đăng nhập. Đặt tên rõ ràng để người dùng biết ai đang xin quyền.
-- **ID ứng dụng** (Application ID) cũng chính là **Client ID** ở bài sau.
+- **ID ứng dụng** (Application ID) cũng chính là **Client ID** ở [bài sau](02-oauth2-login.md#bước-2-lấy-client-id-và-client-secret).
 - **Mã công khai** (Public Key) dùng để kiểm tra request Discord gửi tới bot của bạn. Chương này chưa cần đến nó.
 
 ## Công khai hay bí mật
@@ -55,7 +55,7 @@ Trên trang này:
 | **Client Secret** | **Bí mật** | Ai có nó có thể giả làm app của bạn khi đổi `code` lấy token |
 | **Bot token** | **Bí mật** | Ai có nó điều khiển được bot của bạn |
 
-Áp dụng đúng quy tắc của chương 5 cho Client Secret và bot token: để trong `.env` hoặc GitHub Secrets, không commit, không dán vào chat. Ảnh chụp màn hình trong bài này đã che các ID, và bạn cũng nên che khi gửi ảnh cho người khác.
+Áp dụng đúng quy tắc của [chương 5](../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#giữ-secret-ngoài-git) cho Client Secret và bot token: để trong `.env` hoặc GitHub Secrets, không commit, không dán vào chat. Ảnh chụp màn hình trong bài này đã che các ID, và bạn cũng nên che khi gửi ảnh cho người khác.
 
 ## Ai sở hữu application
 

@@ -1,4 +1,4 @@
-Nâng cấp script của bài **Script gửi thông báo** (chương 4) theo bài **Thử lại có giới hạn**.
+Nâng cấp script của bài [**Script gửi thông báo**](../../../04-send-from-code/exercises/notify-script/statement.md) (chương 4) theo bài [**Thử lại có giới hạn**](../../lessons/02-retry.md).
 
 Cách thử từng trường hợp mà không cần làm phiền Discord:
 

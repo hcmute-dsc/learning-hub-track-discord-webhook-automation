@@ -13,7 +13,7 @@ terms: [Node.js, fetch, await, --env-file]
 
 # Gửi bằng Node.js
 
-Chọn **một** trong hai bài của chương này: Python hoặc Node.js. Cả hai làm cùng một việc.
+Chọn **một** trong hai bài của chương này: [Python](01-python.md) hoặc Node.js. Cả hai làm cùng một việc.
 
 ## Script
 
@@ -74,7 +74,7 @@ Kết quả: `Đã gửi, status 204`.
 .env
 ```
 
-rồi chạy `git status`: `.env` không được xuất hiện trong danh sách. Chương 5 nói kỹ hơn.
+rồi chạy `git status`: `.env` không được xuất hiện trong danh sách. [Chương 5](../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#giữ-secret-ngoài-git) nói kỹ hơn.
 
 ## Thử các lỗi
 
@@ -83,7 +83,7 @@ rồi chạy `git status`: `.env` không được xuất hiện trong danh sách
 
 ## Gửi embed
 
-Thay `payload` bằng object có `embeds` như chương 3. Trường `timestamp` cần thời điểm theo chuẩn ISO 8601: `new Date().toISOString()` cho chuỗi như `2026-12-02T08:30:00.123Z` (giờ UTC, Discord tự đổi sang giờ của người xem).
+Thay `payload` bằng object có `embeds` như [chương 3](../../03-rich-messages/lessons/02-embeds.md). Trường `timestamp` cần thời điểm theo chuẩn ISO 8601: `new Date().toISOString()` cho chuỗi như `2026-12-02T08:30:00.123Z` (giờ UTC, Discord tự đổi sang giờ của người xem).
 
 ```js
 const payload = {

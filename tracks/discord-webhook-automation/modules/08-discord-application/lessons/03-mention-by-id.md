@@ -13,13 +13,13 @@ terms: [user ID, PATCH, edited]
 
 # Tag đúng người bằng id Discord
 
-Ở bài trước, app lấy được `id` Discord của người dùng. Có id này thì webhook tag được **đúng người đó**, ngay cả khi tên Discord của họ khác tên trên trang web của bạn.
+Ở [bài trước](02-oauth2-login.md), app lấy được `id` Discord của người dùng. Có id này thì webhook tag được **đúng người đó**, ngay cả khi tên Discord của họ khác tên trên trang web của bạn.
 
 Ví dụ thật: sáng thứ Hai, Learning Hub đăng top 5 bảng xếp hạng tuần lên kênh CLB. Thành viên nào đã **Kết nối Discord** thì được tag, ai chưa kết nối thì hiện tên trên Learning Hub.
 
 ## Mention ở đâu thì được ping
 
-Nhắc lại chương 3: `<@id>` trong tin nhắn là một mention. Discord xử lý mention khác nhau tùy chỗ đặt:
+Nhắc lại [chương 3](../../03-rich-messages/lessons/03-allowed-mentions.md): `<@id>` trong tin nhắn là một mention. Discord xử lý mention khác nhau tùy chỗ đặt:
 
 - Trong **`content`**: hiện thành tên người đó **và** gửi thông báo (ping), nếu `allowed_mentions` cho phép.
 - Trong **embed** (`description`, `fields`, ...): vẫn hiện thành tên, nhưng **không** gửi thông báo.
@@ -76,7 +76,7 @@ hàm trả về:
 }
 ```
 
-Gửi JSON này bằng hàm `send` của chương 7 là xong. Danh sách `users` tối đa 100 id.
+Gửi JSON này bằng hàm `send` của [chương 7](../../07-rate-limits/lessons/02-retry.md) là xong. Danh sách `users` tối đa 100 id.
 
 ## Tôn trọng người được tag
 

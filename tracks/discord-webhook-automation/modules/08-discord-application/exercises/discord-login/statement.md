@@ -1,6 +1,6 @@
 Làm một app nhỏ cho người dùng **đăng nhập bằng Discord**, rồi chào họ bằng một tin nhắn trong server Discord riêng của bạn.
 
-Có thể bắt đầu từ `login.py` trong bài **Đăng nhập bằng Discord với OAuth2**, hoặc viết bằng Node.js hay framework bạn quen. Viết lại từ đầu cũng được, miễn là bạn hiểu từng bước.
+Có thể bắt đầu từ `login.py` trong bài [**Đăng nhập bằng Discord với OAuth2**](../../lessons/02-oauth2-login.md#script), hoặc viết bằng Node.js hay framework bạn quen. Viết lại từ đầu cũng được, miễn là bạn hiểu từng bước.
 
 ## Yêu cầu
 
@@ -29,4 +29,4 @@ git log -p | Select-String "client_secret|discord.com/api/webhooks/"
 git log -p | grep -i "client_secret\|discord.com/api/webhooks/"
 ```
 
-Không được có kết quả nào là secret thật. Lỡ commit Client Secret thì bấm **Đặt lại Secret** trên Developer Portal trước, rồi mới sửa repo (giống cách xử lý webhook URL ở chương 5).
+Không được có kết quả nào là secret thật. Lỡ commit Client Secret thì bấm **Đặt lại Secret** trên Developer Portal trước, rồi mới sửa repo (giống cách xử lý webhook URL ở [chương 5](../../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#khi-lỡ-lộ)).

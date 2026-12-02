@@ -68,4 +68,4 @@ GitHub tự thay giá trị secret bằng `***` trong log. Nhưng đừng dựa 
 - Workflow chạy từ **pull request của một fork** không đọc được secret của repo gốc. Đây là cố ý, để người lạ không lấy được secret bằng cách mở PR.
 - Ai có quyền **sửa workflow** trong repo thì dùng được secret. Chỉ cấp quyền ghi cho người tin tưởng.
 
-Chương 6 sẽ thêm `schedule` để workflow này tự chạy theo lịch, ví dụ nhắc lịch sinh hoạt mỗi tuần.
+[Chương 6](../../06-scheduled-automation/lessons/01-cron-schedule.md) sẽ thêm `schedule` để workflow này tự chạy theo lịch, ví dụ nhắc lịch sinh hoạt mỗi tuần.

@@ -34,4 +34,4 @@ git log -p | Select-String "discord.com/api/webhooks/"
 git log -p | grep -i "discord.com/api/webhooks/"
 ```
 
-Không được có kết quả nào là URL thật. Lỡ commit rồi thì làm theo chương 5: **xóa webhook trong Discord trước**, rồi mới sửa repo.
+Không được có kết quả nào là URL thật. Lỡ commit rồi thì làm theo [chương 5](../../../05-keeping-secrets/lessons/01-webhook-url-is-a-secret.md#khi-lỡ-lộ): **xóa webhook trong Discord trước**, rồi mới sửa repo.

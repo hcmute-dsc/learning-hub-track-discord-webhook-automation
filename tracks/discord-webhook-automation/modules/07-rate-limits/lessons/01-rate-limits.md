@@ -44,7 +44,7 @@ Ngay cả khi gửi thành công, Discord cũng kèm các header cho biết bạ
 | `X-RateLimit-Remaining` | Còn lại bao nhiêu request trong đợt này |
 | `X-RateLimit-Reset-After` | Bao nhiêu giây nữa thì đợt mới bắt đầu |
 
-Xem bằng `curl -i` như chương 2. Con số cụ thể Discord có thể đổi bất cứ lúc nào, nên **đọc header hoặc `retry_after`**, đừng chép cứng con số vào code.
+Xem bằng `curl -i` như [chương 2](../../02-first-webhook/lessons/02-send-with-curl.md#3-gửi). Con số cụ thể Discord có thể đổi bất cứ lúc nào, nên **đọc header hoặc `retry_after`**, đừng chép cứng con số vào code.
 
 ## Gửi lại liên tục là tự làm khó mình
 
@@ -57,4 +57,4 @@ Quy tắc:
 - **400, 401, 403, 404**: **không** gửi lại. Gửi y hệt thì lỗi y hệt; phải sửa JSON hoặc URL.
 - Luôn có **số lần thử tối đa**, ví dụ 3, rồi bỏ cuộc và báo lỗi. Không có giới hạn thì một lỗi không tự hết (URL sai, webhook đã bị xóa) làm script **chạy mãi không dừng**. Trên GitHub Actions, workflow đó treo tới khi GitHub tự hủy job (mặc định sau 6 giờ), tốn phút chạy và không báo lỗi cho ai.
 
-Bài sau viết đúng như vậy bằng code.
+[Bài sau](02-retry.md) viết đúng như vậy bằng code.
